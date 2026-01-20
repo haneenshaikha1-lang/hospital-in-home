@@ -1,0 +1,44 @@
+<?php
+
+namespace Database\Factories;
+
+use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
+
+/**
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\User>
+ */
+class UserFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'name' => $this->faker->name(),
+            'email' => $this->faker->unique()->safeEmail(),
+            'email_verified_at' => now(),
+            'mobile' => $this->faker->phoneNumber(),
+            'birthday' => $this->faker->date('Y-m-d', '2005-01-01'),
+            'status' => $this->faker->randomElement(['sick', 'unsick']),
+            'diseases' => $this->faker->sentence(3),
+            'gender' => $this->faker->randomElement(['m', 'f']),
+            'image_url' => $this->faker->imageUrl(200, 200, 'people', true),
+            'password' => bcrypt('123456'),
+            'remember_token' => Str::random(10),
+        ];
+    }
+
+    /**
+     * Indicate that the model's email address should be unverified.
+     */
+    public function unverified(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'email_verified_at' => null,
+        ]);
+    }
+}
